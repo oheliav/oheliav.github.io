@@ -1,30 +1,34 @@
-import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { About } from "@/components/about"
-import { Experience } from "@/components/experience"
-import { Works } from "@/components/works"
-import { Education } from "@/components/education"
-import { TechMarquee } from "@/components/tech-marquee"
-import { Footer } from "@/components/footer"
-import { CustomCursor } from "@/components/custom-cursor"
-import { SmoothScroll } from "@/components/smooth-scroll"
-import { SectionBlend } from "@/components/section-blend"
+import { City, Scenery, Sky } from "@/components/backdrop/backdrop"
+import { Cursor } from "@/components/cursor/cursor"
+import { Ending } from "@/components/ending/ending"
+import { Header } from "@/components/header/header"
+import { Hero, StandNote, TowerNotes } from "@/components/hero/hero"
+import { Rocket } from "@/components/rocket/rocket"
+import { Scene } from "@/components/scene/scene"
+import { Stops } from "@/components/stops/stops"
+import { Work } from "@/components/work/work"
 
+/** Inside Scene, order is depth: first is farthest away. */
 export default function Home() {
   return (
-    <SmoothScroll>
-      <CustomCursor />
-      <Navbar />
-      <main>
+    <>
+      <Header />
+      <Scene>
+        <Sky />
+        <Scenery />
         <Hero />
-        <SectionBlend />
-        <About />
-        <Experience />
-        <Works />
-        <Education />
-        <TechMarquee />
-        <Footer />
-      </main>
-    </SmoothScroll>
+        <City />
+        <Rocket />
+        <TowerNotes />
+        <Stops />
+        <Work />
+        <StandNote />
+        <Ending />
+      </Scene>
+      <Cursor />
+      <noscript>
+        <link rel="stylesheet" href="/no-script.css" />
+      </noscript>
+    </>
   )
 }

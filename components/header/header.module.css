@@ -1,0 +1,55 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 26px;
+  padding: 26px var(--margin);
+  font: clamp(21px, 1.75vw, 27px) / 1 var(--font-hand);
+  pointer-events: none;
+}
+
+.header a {
+  display: block;
+  padding: 9px 0;
+  pointer-events: auto;
+}
+
+.header svg {
+  display: block;
+  width: 23px;
+}
+
+.section {
+  position: relative;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.section:hover::after {
+  transform: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .header {
+    gap: 20px;
+    padding: 14px var(--margin);
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    gap: 14px;
+  }
+}

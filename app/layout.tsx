@@ -1,60 +1,31 @@
-import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Playfair_Display, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { ThemeProvider } from "@/components/theme-provider"
+import localFont from "next/font/local"
+import type { ReactNode } from "react"
+import { seo } from "@/content/site"
 import "./globals.css"
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-})
+const poster = localFont({ src: "./fonts/poller-one.woff2", variable: "--font-poster", weight: "400" })
+const hand = localFont({ src: "./fonts/patrick-hand-sc.woff2", variable: "--font-hand", weight: "400" })
+const text = localFont({ src: "./fonts/overpass.woff2", variable: "--font-text", weight: "100 900" })
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-})
+const { title, description, url } = seo
 
+/** The share picture and icons are the image files in this folder. */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://oheliav.github.io"),
-  title: "AI-Native Product Builder | Portfolio",
-  description: "System Architect & Interface Designer crafting intelligent digital experiences",
-  icons: {
-    icon: "/icon3.png",
-  },
-  openGraph: {
-    title: "Eliav Ohaion | Portfolio",
-    description: "Building product ideas into working software.",
-    url: "/",
-    siteName: "Eliav Ohaion",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Eliav Ohaion portfolio" }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og-image.jpg"],
-  },
-    generator: 'v0.app'
+  metadataBase: new URL(url),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: title.split(",")[0], type: "website" },
+  twitter: { card: "summary_large_image" },
 }
 
-export const viewport: Viewport = {
-  themeColor: "#1a1a1a",
-}
+export const viewport: Viewport = { themeColor: "#123a6b" }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${playfair.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased overflow-x-hidden">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <div className="noise-overlay" />
-          {children}
-          <Analytics />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${poster.variable} ${hand.variable} ${text.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }

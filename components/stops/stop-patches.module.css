@@ -1,0 +1,80 @@
+/* On a wide screen, patches float between the words and the rocket. */
+.group,
+.single {
+  position: absolute;
+  top: 50%;
+  left: calc(49vw - var(--margin));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1vw 1.6vw;
+  width: 26vw;
+  translate: 0 -50%;
+}
+
+.group > * {
+  width: min(11.6vw, 24svh);
+}
+
+.single > * {
+  width: min(18vw, 38svh);
+}
+
+.group > :nth-child(odd),
+.single > * {
+  rotate: -4deg;
+}
+
+.group > :nth-child(even) {
+  rotate: 5deg;
+}
+
+/* Room for the longest caption, so the stop does not jump when another is picked. */
+.caption {
+  min-height: 9.5em;
+  margin-top: 22px;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .group,
+  .single {
+    position: static;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 4vw;
+    width: auto;
+    margin-top: 18px;
+    translate: none;
+  }
+
+  .group > * {
+    width: min(27vw, 17svh);
+  }
+
+  .single > * {
+    width: min(34vw, 19svh);
+  }
+
+  .caption {
+    margin-top: 16px;
+  }
+}
+
+@media (max-height: 480px) {
+  .caption {
+    min-height: 0;
+    margin-top: 8px;
+  }
+}
+
+/* Beside the rocket, not over it. */
+@media (max-width: 360px) {
+  .group > * {
+    width: 23vw;
+  }
+
+  .caption {
+    max-width: 61vw;
+    margin-top: 12px;
+  }
+}

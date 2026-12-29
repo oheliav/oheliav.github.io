@@ -1,0 +1,20 @@
+.track {
+  position: relative;
+}
+
+.anchor {
+  position: absolute;
+}
+
+.view {
+  /* Where the rocket sits in the city picture. Same numbers as scene/rocket-pose.ts. */
+  --rocket-left: 71.528%;
+  --rocket-top: 19.938%;
+  --rocket-width: 14.757%;
+  --rocket-height: 78.148%;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}

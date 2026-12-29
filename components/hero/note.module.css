@@ -1,0 +1,17 @@
+.words {
+  position: absolute;
+  color: #eaf5fb;
+  font: clamp(17px, 1.55vw, 25px) / 1 var(--font-hand);
+  white-space: nowrap;
+}
+
+.arrow {
+  position: absolute;
+  width: 60px;
+  overflow: visible;
+  fill: none;
+  stroke: #eaf5fb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

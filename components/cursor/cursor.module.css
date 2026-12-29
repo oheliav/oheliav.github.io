@@ -1,0 +1,46 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+
+.dot,
+.ring {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border-radius: 50%;
+  transition: transform 0.25s;
+}
+
+.dot {
+  background: #fff;
+}
+
+.ring {
+  border: 1px solid #fff;
+  transform: scale(0);
+}
+
+.cursor[data-over="true"] .dot {
+  transform: scale(0);
+}
+
+.cursor[data-over="true"] .ring {
+  transform: none;
+}
+
+@media (hover: none) {
+  .cursor {
+    display: none;
+  }
+}

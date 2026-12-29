@@ -1,0 +1,13 @@
+/* Without scripts nothing can move, so the page becomes a plain list. */
+[data-part="track"] { height: auto !important; }
+[data-part="view"] { position: relative; height: auto; padding: 0 0 40px; }
+[data-part="name"], [data-part="stop"], [data-part="work"], [data-part="ending"],
+[data-part="collaborate"], [data-part="footer"] {
+  position: static; translate: none; visibility: visible; height: auto; width: auto; max-width: 640px;
+  margin: 0 auto; padding: 32px 20px; opacity: 1;
+}
+[data-part="stop"] div { position: static; translate: none; }
+[data-part="sky"], [data-part="space"], [data-part="rocket"], [data-part="tower-notes"], [data-part="stand-note"],
+[data-part^="city"], [data-part^="lights"], [data-part^="ink"], [data-part="moon"], [data-part="satellite"] { display: none; }
+header { position: static !important; }
+[data-part="stop"] button, [data-part="stop"] div > a[aria-label], [data-part="work-patch"] { width: 104px !important; }

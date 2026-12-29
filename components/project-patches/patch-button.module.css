@@ -1,0 +1,38 @@
+.patch {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.patch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 0.5em 0.5em rgb(3 10 28 / 0.45));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.patch:hover img,
+.patch:focus-visible img {
+  transform: rotate(-7deg) scale(1.05);
+}
+
+.patch:active img {
+  transform: scale(0.97);
+}
+
+/* Stitches around the chosen one. */
+.patch[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -3.5%;
+  border: 2.5px dashed var(--accent);
+  border-radius: 50%;
+}

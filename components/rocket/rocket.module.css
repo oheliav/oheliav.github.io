@@ -1,0 +1,18 @@
+.rocket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--city-width);
+  height: var(--city-height);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.rocket img {
+  position: absolute;
+  top: var(--rocket-top);
+  left: var(--rocket-left);
+  width: var(--rocket-width);
+  height: var(--rocket-height);
+}

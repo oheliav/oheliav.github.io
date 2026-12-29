@@ -1,0 +1,61 @@
+.work {
+  position: absolute;
+  inset: 0;
+  padding: 12svh var(--margin) 0;
+  visibility: hidden;
+}
+
+.patches {
+  --columns: var(--wide-columns);
+  --rows: var(--wide-rows);
+  --room: 46svh;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 3svh 0;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: calc(100% / var(--columns));
+  height: calc(var(--room) / var(--rows));
+}
+
+.patch {
+  width: min(calc((100vw - 2 * var(--margin)) / var(--columns) * 0.88), calc(var(--room) / var(--rows) * 0.88));
+  will-change: transform;
+}
+
+.cell:nth-child(odd) {
+  translate: 0 -1.5svh;
+}
+
+.cell:nth-child(even) {
+  translate: 0 1.5svh;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .work {
+    padding-top: 10svh;
+  }
+
+  .patches {
+    --columns: var(--tall-columns);
+    --rows: var(--tall-rows);
+    --room: min(48svh, calc((100vw - 2 * var(--margin)) / var(--columns) * var(--rows)));
+  }
+
+  .cell:nth-child(n) {
+    translate: none;
+  }
+}
+
+@media (max-height: 480px) {
+  .patches {
+    --room: 40svh;
+
+    margin: 2svh 0;
+  }
+}

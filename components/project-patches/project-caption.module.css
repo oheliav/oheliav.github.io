@@ -1,0 +1,9 @@
+.caption h3 {
+  font: 400 clamp(21px, 1.9vw, 32px) / 1.1 var(--font-poster);
+}
+
+.caption p {
+  max-width: 32em;
+  margin: 7px 0 3px;
+  font-size: var(--text-size);
+}

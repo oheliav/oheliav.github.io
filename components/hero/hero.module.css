@@ -1,0 +1,122 @@
+.hero {
+  position: absolute;
+  top: 5.1svh;
+  left: var(--margin);
+  will-change: transform;
+}
+
+.title {
+  min-height: 6svh;
+  font: clamp(20px, 1.75vw, 28px) / 1.2 var(--font-hand);
+}
+
+.title br {
+  display: none;
+}
+
+.name {
+  font: 400 min(11vw, 20svh) / 0.94 var(--font-poster);
+  letter-spacing: -0.01em;
+  text-shadow: 0.023em 0.028em 0 var(--shadow);
+  text-transform: uppercase;
+}
+
+/* Notes are placed in percent of the city picture. */
+.notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--city-width);
+  height: var(--city-height);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rocketNote span {
+  top: 23.5%;
+  right: 27.8%;
+}
+
+.rocketNote svg {
+  top: 26.2%;
+  left: 72.8%;
+  transform: scaleX(-1);
+}
+
+.towerNote {
+  display: none;
+}
+
+.towerNote span {
+  top: 50.2%;
+  left: 83.8%;
+}
+
+.towerNote svg {
+  top: 53.5%;
+  left: 87.2%;
+}
+
+.standNote span {
+  top: 72.2%;
+  right: 25.3%;
+}
+
+.standNote svg {
+  top: 73.5%;
+  left: 75.2%;
+}
+
+/* The real tower is far enough inside the window to point at. */
+@media (min-aspect-ratio: 3/2) and (min-height: 481px) {
+  .towerNote {
+    display: block;
+  }
+}
+
+/* Room on the right of the rocket. */
+@media (min-aspect-ratio: 17/10) and (min-width: 1700px) {
+  .rocketNote span {
+    top: 22.8%;
+    right: auto;
+    left: 86.6%;
+  }
+
+  .rocketNote svg {
+    top: 23.7%;
+    left: 82.2%;
+    transform: none;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    top: 64px;
+  }
+
+  .title {
+    min-height: 0;
+    margin-bottom: 3px;
+  }
+
+  .title br {
+    display: inline;
+  }
+
+  .name {
+    font-size: 17.6vw;
+  }
+}
+
+/* A phone on its side has no room for notes under the menu. */
+@media (max-height: 480px) {
+  .rocketNote {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 18px;
+  }
+}

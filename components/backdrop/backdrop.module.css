@@ -1,0 +1,105 @@
+.sky {
+  position: absolute;
+  inset: -200% 0 0;
+  will-change: transform;
+}
+
+.sky img {
+  display: block;
+  width: 100%;
+  height: 33.34%;
+  object-fit: cover;
+}
+
+/* Every other sheet is flipped, so the edges meet. */
+.sky img:nth-child(2) {
+  transform: scaleY(-1);
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  background: #061530;
+  opacity: 0;
+}
+
+.ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The scene sets --city-width and --city-height. */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--city-width);
+  height: var(--city-height);
+  visibility: hidden;
+  will-change: transform;
+}
+
+/* A picture is only as tall as its drawing, so there is less to paint. It still scales from the city's middle. */
+img.layer {
+  top: var(--city-height);
+  height: auto;
+  translate: 0 -100%;
+  transform-origin: 50% calc(100% - var(--city-height) / 2);
+}
+
+.layer img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Only the steel stand from the rocket picture. */
+.layer .stand {
+  inset: var(--rocket-top) auto auto var(--rocket-left);
+  width: var(--rocket-width);
+  height: var(--rocket-height);
+  clip-path: inset(79.3% 0 0);
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  background: #41589c;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.moon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 62svh;
+  fill: none;
+  stroke: #cfe6f3;
+  stroke-width: 1.6;
+  opacity: 0.85;
+  visibility: hidden;
+}
+
+.satellite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--city-width) * 0.27);
+  visibility: hidden;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .moon {
+    width: 62vw;
+  }
+
+  .satellite {
+    width: 50vw;
+  }
+}
